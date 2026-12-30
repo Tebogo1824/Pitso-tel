@@ -12,12 +12,17 @@ Telegram AI-assistant service.
 Install the application and development dependencies from the lockfile:
 
 ```powershell
-uv sync --extra dev
+uv sync --locked --extra dev
 ```
 
 ## Configuration
 
-Settings are read from environment variables prefixed with `PITSO_TEL_`:
+Settings are read from environment variables prefixed with `PITSO_TEL_` or from
+a local `.env` file. To start from the example:
+
+```powershell
+Copy-Item .env.example .env
+```
 
 | Variable | Default | Description |
 | --- | --- | --- |
@@ -27,7 +32,7 @@ Settings are read from environment variables prefixed with `PITSO_TEL_`:
 ## Run the API
 
 ```powershell
-uv run uvicorn pitso_tel.main:app --reload
+uv run uvicorn app.main:app --reload
 ```
 
 The service listens at <http://127.0.0.1:8000>. The health endpoint is
@@ -36,5 +41,11 @@ The service listens at <http://127.0.0.1:8000>. The health endpoint is
 ## Run tests
 
 ```powershell
-uv run pytest
+uv run --locked pytest
+```
+
+## Lint
+
+```powershell
+uv run --locked ruff check .
 ```
